@@ -8,7 +8,7 @@ go-gerrit is a [Go](https://golang.org/) client library for the [Gerrit Code Rev
 
 ## Features
 
-* [Authentication](https://pkg.go.dev/github.com/andygrunwald/go-gerrit#AuthenticationService) (HTTP Basic, HTTP Digest, HTTP Cookie)
+* [Authentication](https://pkg.go.dev/github.com/andygrunwald/go-gerrit#AuthenticationService) (HTTP Basic, HTTP Cookie)
 * Every API Endpoint like Gerrit
     * [/access/](https://pkg.go.dev/github.com/andygrunwald/go-gerrit#AccessService)
     * [/accounts/](https://pkg.go.dev/github.com/andygrunwald/go-gerrit#AccountsService)
@@ -61,26 +61,10 @@ fmt.Printf("Username: %s", self.Name)
 
 If you get a `401 Unauthorized`, check your Account Settings and have a look at the `HTTP Password` configuration.
 
-#### HTTP Digest
+#### HTTP Digest (deprecated)
 
-Some Gerrit instances (like [Wikimedia](https://gerrit.wikimedia.org/)) has [Digest access authentication](https://en.wikipedia.org/wiki/Digest_access_authentication) activated.
-
-```go
-ctx := context.Background()
-instance := "https://gerrit.wikimedia.org/r/"
-client, _ := gerrit.NewClient(ctx, instance, nil)
-client.Authentication.SetDigestAuth("andy.grunwald", "my secrect http password")
-
-self, resp, err := client.Accounts.GetAccount(ctx, "self")
-
-fmt.Printf("Username: %s", self.Name)
-
-// Username: Andy Grunwald
-```
-
-If the chosen Gerrit instance does not support digest auth, an error like `WWW-Authenticate header type is not Digest` is thrown.
-
-If you get a `401 Unauthorized`, check your Account Settings and have a look at the `HTTP Password` configuration.
+Gerrit [removed HTTP Digest authentication in version 2.14](https://www.gerritcodereview.com/2.14.html#http-digest-authentication-removed).
+No supported Gerrit version offers it anymore. Use HTTP Basic instead.
 
 #### HTTP Cookie
 
@@ -293,9 +277,10 @@ func (s *ChangesService) DeleteTopic(changeID string) (*Response, error) {
 
 ### What about the version compatibility with Gerrit?
 
-The library was implemented based on the REST API of Gerrit version 2.11.3-1230-gb8336f1 and tested against this version.
+go-gerrit supports the Gerrit versions that are [supported by the Gerrit project](https://www.gerritcodereview.com/support.html#supported-versions).
+If Gerrit ends the support for a version, go-gerrit does the same.
 
-This library might be working with older versions as well.
+Older versions might work as well, but we don't test them or fix bugs that only affect them.
 If you notice an incompatibility [open a new issue](https://github.com/andygrunwald/go-gerrit/issues/new).
 We also appreciate your Pull Requests to improve this library.
 We welcome contributions!

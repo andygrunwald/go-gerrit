@@ -53,6 +53,9 @@ func (s *AuthenticationService) SetBasicAuth(username, password string) {
 }
 
 // SetDigestAuth sets digest parameters for HTTP Digest auth.
+//
+// Deprecated: Gerrit removed HTTP Digest authentication in version 2.14. Use [AuthenticationService.SetBasicAuth] instead.
+// See https://www.gerritcodereview.com/2.14.html#http-digest-authentication-removed
 func (s *AuthenticationService) SetDigestAuth(username, password string) {
 	s.name = username
 	s.secret = password
@@ -165,6 +168,9 @@ func (s *AuthenticationService) HasBasicAuth() bool {
 }
 
 // HasDigestAuth checks if the auth type is HTTP Digest based
+//
+// Deprecated: Gerrit removed HTTP Digest authentication in version 2.14. Use [AuthenticationService.HasBasicAuth] instead.
+// See https://www.gerritcodereview.com/2.14.html#http-digest-authentication-removed
 func (s *AuthenticationService) HasDigestAuth() bool {
 	return s.authType == authTypeDigest
 }
