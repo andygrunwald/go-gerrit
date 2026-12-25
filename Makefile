@@ -3,6 +3,11 @@
 # renovate: datasource=github-releases depName=dominikh/go-tools
 STATICCHECK_VERSION := 2026.2.2
 
+# Gerrit version for the integration tests. Use another one with "GERRIT_VERSION=3.14.6 make gerrit-up".
+# renovate: datasource=docker depName=gerritcodereview/gerrit
+GERRIT_VERSION ?= 3.15.0
+export GERRIT_VERSION
+
 .PHONY: help
 help: ## Outputs the help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
@@ -19,6 +24,15 @@ vet: ## Runs go vet
 staticcheck: ## Runs static code analyzer staticcheck
 	go install honnef.co/go/tools/cmd/staticcheck@$(STATICCHECK_VERSION)
 	staticcheck ./...
+
+.PHONY: gerrit-up
+gerrit-up: gerrit-down ## Starts a new local Gerrit server with test data
+	docker compose --file integration/compose.yaml up --detach --wait || \
+		{ docker compose --file integration/compose.yaml logs --tail 30; exit 1; }
+
+.PHONY: gerrit-down
+gerrit-down: ## Stops the local Gerrit server and removes its data
+	docker compose --file integration/compose.yaml down --volumes
 
 .PHONY: update-test-data
 update-test-data: ## Replaces the imported reviews with the current state of the original project

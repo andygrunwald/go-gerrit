@@ -1,0 +1,20 @@
+# Start this with "make gerrit-up". It sets GERRIT_VERSION and waits until all test data is in place.
+name: go-gerrit
+
+services:
+  gerrit:
+    image: gerritcodereview/gerrit:${GERRIT_VERSION:?Please use "make gerrit-up"}
+    entrypoint: /integration/gerrit/start.sh
+    init: true
+    environment:
+      CANONICAL_WEB_URL: http://localhost:${GERRIT_PORT:-8080}/
+    ports:
+      # Only reachable from this computer, because everybody can log in as admin.
+      - "127.0.0.1:${GERRIT_PORT:-8080}:8080"
+    volumes:
+      - .:/integration:ro
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/test-data-ready"]
+      interval: 1s
+      retries: 180
+    stop_grace_period: 1s
