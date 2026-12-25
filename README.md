@@ -47,11 +47,12 @@ Some Gerrit instances (like [TYPO3](https://review.typo3.org/)) has [auth.gitBas
 With this, you can authenticate with HTTP Basic like this:
 
 ```go
+ctx := context.Background()
 instance := "https://review.typo3.org/"
-client, _ := gerrit.NewClient(instance, nil)
+client, _ := gerrit.NewClient(ctx, instance, nil)
 client.Authentication.SetBasicAuth("andy.grunwald", "my secrect password")
 
-self, _, _ := client.Accounts.GetAccount("self")
+self, _, _ := client.Accounts.GetAccount(ctx, "self")
 
 fmt.Printf("Username: %s", self.Name)
 
@@ -65,11 +66,12 @@ If you get a `401 Unauthorized`, check your Account Settings and have a look at 
 Some Gerrit instances (like [Wikimedia](https://gerrit.wikimedia.org/)) has [Digest access authentication](https://en.wikipedia.org/wiki/Digest_access_authentication) activated.
 
 ```go
+ctx := context.Background()
 instance := "https://gerrit.wikimedia.org/r/"
-client, _ := gerrit.NewClient(instance, nil)
+client, _ := gerrit.NewClient(ctx, instance, nil)
 client.Authentication.SetDigestAuth("andy.grunwald", "my secrect http password")
 
-self, resp, err := client.Accounts.GetAccount("self")
+self, resp, err := client.Accounts.GetAccount(ctx, "self")
 
 fmt.Printf("Username: %s", self.Name)
 
@@ -92,11 +94,12 @@ The cookie name will be (mostly) `o` (if hosted on googlesource.com).
 Your cookie secret will be something like `git-your@email.com=SomeHash...`.
 
 ```go
+ctx := context.Background()
 instance := "https://gerrit-review.googlesource.com/"
-client, _ := gerrit.NewClient(instance, nil)
+client, _ := gerrit.NewClient(ctx, instance, nil)
 client.Authentication.SetCookieAuth("o", "my-cookie-secret")
 
-self, _, _ := client.Accounts.GetAccount("self")
+self, _, _ := client.Accounts.GetAccount(ctx, "self")
 
 fmt.Printf("Username: %s", self.Name)
 
@@ -118,19 +121,22 @@ Receive the version of the [Gerrit instance used by the Gerrit team](https://ger
 package main
 
 import (
+	"context"
 	"fmt"
 
 	"github.com/andygrunwald/go-gerrit"
 )
 
 func main() {
+	ctx := context.Background()
+
 	instance := "https://gerrit-review.googlesource.com/"
-	client, err := gerrit.NewClient(instance, nil)
+	client, err := gerrit.NewClient(ctx, instance, nil)
 	if err != nil {
 		panic(err)
 	}
 
-	v, _, err := client.Config.GetVersion()
+	v, _, err := client.Config.GetVersion(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -149,14 +155,17 @@ List all projects from [Chromium](https://chromium-review.googlesource.com/):
 package main
 
 import (
+	"context"
 	"fmt"
 
 	"github.com/andygrunwald/go-gerrit"
 )
 
 func main() {
+	ctx := context.Background()
+
 	instance := "https://chromium-review.googlesource.com/"
-	client, err := gerrit.NewClient(instance, nil)
+	client, err := gerrit.NewClient(ctx, instance, nil)
 	if err != nil {
 		panic(err)
 	}
@@ -164,7 +173,7 @@ func main() {
 	opt := &gerrit.ProjectOptions{
 		Description: true,
 	}
-	projects, _, err := client.Projects.ListProjects(opt)
+	projects, _, err := client.Projects.ListProjects(ctx, opt)
 	if err != nil {
 		panic(err)
 	}
@@ -188,14 +197,17 @@ Get some changes of the [kernel/common project](https://android-review.googlesou
 package main
 
 import (
+	"context"
 	"fmt"
 
 	"github.com/andygrunwald/go-gerrit"
 )
 
 func main() {
+	ctx := context.Background()
+
 	instance := "https://android-review.googlesource.com/"
-	client, err := gerrit.NewClient(instance, nil)
+	client, err := gerrit.NewClient(ctx, instance, nil)
 	if err != nil {
 		panic(err)
 	}
@@ -203,7 +215,7 @@ func main() {
 	opt := &gerrit.QueryChangeOptions{}
 	opt.Query = []string{"project:kernel/common"}
 	opt.AdditionalFields = []string{"LABELS"}
-	changes, _, err := client.Changes.QueryChanges(opt)
+	changes, _, err := client.Changes.QueryChanges(ctx, opt)
 	if err != nil {
 		panic(err)
 	}
