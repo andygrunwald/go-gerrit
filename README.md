@@ -293,9 +293,10 @@ func (s *ChangesService) DeleteTopic(changeID string) (*Response, error) {
 
 ### What about the version compatibility with Gerrit?
 
-The library was implemented based on the REST API of Gerrit version 2.11.3-1230-gb8336f1 and tested against this version.
+go-gerrit supports the Gerrit versions that are [supported by the Gerrit project](https://www.gerritcodereview.com/support.html#supported-versions).
+If Gerrit ends the support for a version, go-gerrit does the same.
 
-This library might be working with older versions as well.
+Older versions might work as well, but we don't test them or fix bugs that only affect them.
 If you notice an incompatibility [open a new issue](https://github.com/andygrunwald/go-gerrit/issues/new).
 We also appreciate your Pull Requests to improve this library.
 We welcome contributions!

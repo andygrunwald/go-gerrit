@@ -11,6 +11,8 @@ first. For more complete details see
 
 This version raises the minimum required Go version to Go 1.26.0.
 
+go-gerrit now supports the Gerrit versions that are [supported by the Gerrit project](https://www.gerritcodereview.com/support.html#supported-versions).
+
 ### 1.2.0 (2026-08-22)
 
 This version is the last version that supports Go v1.16.
