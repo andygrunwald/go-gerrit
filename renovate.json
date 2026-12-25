@@ -26,12 +26,12 @@
     },
     {
       "customType": "regex",
-      "description": "Update the staticcheck release installed by the Makefile, so local runs always match CI",
+      "description": "Update the versions in the Makefile: staticcheck, so local runs always match CI, and the Gerrit server for the integration tests",
       "managerFilePatterns": [
         "/^Makefile$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>[a-z-]+?) depName=(?<depName>[^\\s]+?)\\s+STATICCHECK_VERSION := (?<currentValue>\\S+)"
+        "# renovate: datasource=(?<datasource>[a-z-]+?) depName=(?<depName>[^\\s]+?)\\s+[A-Z]+_VERSION [:?]= (?<currentValue>\\S+)"
       ],
       "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?$"
     }
