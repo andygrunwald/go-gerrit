@@ -19,3 +19,7 @@ vet: ## Runs go vet
 staticcheck: ## Runs static code analyzer staticcheck
 	go install honnef.co/go/tools/cmd/staticcheck@$(STATICCHECK_VERSION)
 	staticcheck ./...
+
+.PHONY: update-test-data
+update-test-data: ## Replaces the imported reviews with the current state of the original project
+	./integration/update-data.sh
