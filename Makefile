@@ -25,6 +25,11 @@ staticcheck: ## Runs static code analyzer staticcheck
 	go install honnef.co/go/tools/cmd/staticcheck@$(STATICCHECK_VERSION)
 	staticcheck ./...
 
+.PHONY: test-integration
+test-integration: gerrit-up ## Runs all integration tests on a new local Gerrit server
+	go test -tags integration -count=1 -v ./integration; \
+		status=$$?; $(MAKE) gerrit-down; exit $$status
+
 .PHONY: gerrit-up
 gerrit-up: gerrit-down ## Starts a new local Gerrit server with test data
 	docker compose --file integration/compose.yaml up --detach --wait || \
